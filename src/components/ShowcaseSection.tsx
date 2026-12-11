@@ -83,7 +83,7 @@ export function ShowcaseSection() {
                 className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
                   isActive
                     ? "bg-[#19213a] text-white"
-                    : "border border-[var(--border)] bg-white text-[var(--text-muted)] hover:border-[#9bb2d7] hover:text-[var(--text)]"
+                    : "border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] hover:border-[var(--accent)] hover:text-[var(--text)]"
                 }`}
               >
                 {filter}

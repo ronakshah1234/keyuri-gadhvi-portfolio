@@ -75,7 +75,7 @@ export function ResultsStrip() {
           <p className="text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">
             Impact Snapshot
           </p>
-          <span className="rounded-full border border-[#cbd9f1] bg-white px-3 py-1 font-mono text-[11px] font-bold text-[#19213a]">
+          <span className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 font-mono text-[11px] font-bold text-[var(--text)]">
             Verified work · Results in progress
           </span>
         </div>
@@ -84,7 +84,7 @@ export function ResultsStrip() {
           {portfolioData.resultsStrip.map((metric) => (
             <div
               key={metric.id}
-              className="flex flex-col justify-between rounded-xl border border-[var(--border)] bg-white p-5 shadow-[0_10px_30px_rgba(50,76,120,0.05)]"
+              className="flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[0_10px_30px_rgba(50,76,120,0.05)]"
             >
               <div>
                 <AnimatedCounterValue metric={metric} />

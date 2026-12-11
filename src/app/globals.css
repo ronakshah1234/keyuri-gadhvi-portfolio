@@ -30,6 +30,14 @@
 
 @layer base {
   html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  html {
     scroll-behavior: smooth;
     background-color: var(--bg);
     color: var(--text);

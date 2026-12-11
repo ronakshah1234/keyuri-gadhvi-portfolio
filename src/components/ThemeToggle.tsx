@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
 
 function subscribeToTheme(callback: () => void) {
@@ -26,22 +26,6 @@ export function ThemeToggle() {
     getIsDarkSnapshot,
     getServerSnapshot
   );
-
-  useEffect(() => {
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const handleSystemChange = (event: MediaQueryListEvent) => {
-      try {
-        if (!localStorage.getItem("kg-theme")) {
-          document.documentElement.classList.toggle("dark", event.matches);
-        }
-      } catch {
-        // Ignore storage restrictions
-      }
-    };
-
-    media.addEventListener("change", handleSystemChange);
-    return () => media.removeEventListener("change", handleSystemChange);
-  }, []);
 
   const isDark = themeState === true;
 

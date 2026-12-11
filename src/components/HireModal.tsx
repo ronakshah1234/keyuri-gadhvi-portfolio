@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent, type MouseEvent, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Calendar, Download, Loader2, Mail, X } from "lucide-react";
+import { Calendar, Download, Mail, X } from "lucide-react";
 import { track } from "@vercel/analytics/react";
 import { useHireModal } from "./HireModalProvider";
 
@@ -17,10 +17,8 @@ export function HireModal() {
   const [company, setCompany] = useState("");
   const [role, setRole] = useState(hiringOptions[0]);
   const [message, setMessage] = useState("");
-  const [website, setWebsite] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
-  const [errorText, setErrorText] = useState("");
+  const [status, setStatus] = useState<"idle" | "success">("idle");
 
   useEffect(() => {
     if (!isOpen) return;
@@ -29,10 +27,8 @@ export function HireModal() {
     setCompany("");
     setRole(hiringOptions[0]);
     setMessage("");
-    setWebsite("");
     setErrors({});
     setStatus("idle");
-    setErrorText("");
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -74,42 +70,27 @@ export function HireModal() {
     return Object.keys(nextErrors).length === 0;
   };
 
+  const gmailHref = () => {
+    const subject = encodeURIComponent(`Hiring inquiry: ${role} — ${fullName}`);
+    const body = encodeURIComponent(`Full name: ${fullName}\nWork email: ${email}\nCompany: ${company || "Not provided"}\nHiring for: ${role}\n\n${message}`);
+    return `https://mail.google.com/mail/?view=cm&fs=1&to=gadhvikeyuri@gmail.com&su=${subject}&body=${body}`;
+  };
+
   const mailtoHref = () => {
     const subject = encodeURIComponent(`Hiring inquiry: ${role} — ${fullName}`);
     const body = encodeURIComponent(`Full name: ${fullName}\nWork email: ${email}\nCompany: ${company || "Not provided"}\nHiring for: ${role}\n\n${message}`);
     return `mailto:gadhvikeyuri@gmail.com?subject=${subject}&body=${body}`;
   };
 
-  const submit = async (event: FormEvent<HTMLFormElement>) => {
+  const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!validate()) return;
 
-    const last = Number(sessionStorage.getItem("hire-last-submission") || "0");
-    const remaining = 30000 - (Date.now() - last);
-    if (last && remaining > 0) {
-      setErrorText(`Please wait ${Math.ceil(remaining / 1000)} seconds before sending another inquiry.`);
-      setStatus("error");
-      return;
-    }
-
-    setStatus("submitting");
-    setErrorText("");
-    try {
-      const response = await fetch("/api/hire", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ fullName, email, company, role, message, website }),
-      });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(result.error || "We couldn't send your inquiry.");
-      sessionStorage.setItem("hire-last-submission", String(Date.now()));
-      track("hire_submission_success", { role });
-      setStatus("success");
-    } catch (error) {
-      setErrorText(error instanceof Error ? error.message : "We couldn't send your inquiry.");
-      setStatus("error");
-      track("hire_submission_error");
-    }
+    track("hire_email_draft_open", { role });
+    setStatus("success");
+    window.requestAnimationFrame(() => {
+      window.location.href = mailtoHref();
+    });
   };
 
   const backdropClick = (event: MouseEvent<HTMLDivElement>) => {
@@ -134,13 +115,17 @@ export function HireModal() {
             {status === "success" ? (
               <div className="px-5 py-10 text-center sm:px-7">
                 <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)]"><Mail className="h-5 w-5" /></div>
-                <h3 className="mt-5 text-2xl font-extrabold text-[var(--text)]">Thanks, I&apos;ll reply within 24 hours</h3>
-                <p className="mt-2 text-sm text-[var(--text-muted)]">Your inquiry has been sent successfully.</p>
-                <div className="mt-6 flex justify-center gap-3"><button type="button" onClick={closeHireModal} className="rounded-full border border-[var(--border)] px-5 py-2.5 text-sm font-semibold">Close</button><a href="/resume.pdf" download className="inline-flex items-center gap-2 rounded-full bg-[var(--text)] px-5 py-2.5 text-sm font-semibold text-[var(--bg)]"><Download className="h-4 w-4" /> Download resume</a></div>
+                <h3 className="mt-5 text-2xl font-extrabold text-[var(--text)]">Your email draft is ready</h3>
+                <p className="mt-2 text-sm text-[var(--text-muted)]">Review and send the pre-filled email in your email app.</p>
+                <div className="mt-6 flex flex-wrap justify-center gap-3">
+                  <button type="button" onClick={closeHireModal} className="rounded-full border border-[var(--border)] px-5 py-2.5 text-sm font-semibold">Close</button>
+                  <a href={mailtoHref()} className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-5 py-2.5 text-sm font-semibold text-[var(--text)]"><Mail className="h-4 w-4" /> Open email app</a>
+                  <a href={gmailHref()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[var(--text)] px-5 py-2.5 text-sm font-semibold text-[var(--bg)]"><Mail className="h-4 w-4" /> Open Gmail</a>
+                  <a href="/resume.pdf" download className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-5 py-2.5 text-sm font-semibold text-[var(--text)]"><Download className="h-4 w-4" /> Download resume</a>
+                </div>
               </div>
             ) : (
               <form onSubmit={submit} noValidate className="px-5 py-6 sm:px-7">
-                <input name="website" type="text" value={website} onChange={(event) => setWebsite(event.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
                 <div className="grid gap-4 sm:grid-cols-2">
                   <Field label="Full name" name="fullName" error={errors.fullName} required><input id="fullName" name="fullName" value={fullName} onChange={(event) => setFullName(event.target.value)} className="field" /></Field>
                   <Field label="Work email" name="email" error={errors.email} required><input id="email" name="email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} className="field" /></Field>
@@ -150,8 +135,9 @@ export function HireModal() {
                   <Field label="What are you hiring for?" name="role"><select id="role" name="role" value={role} onChange={(event) => setRole(event.target.value)} className="field">{hiringOptions.map((option) => <option key={option}>{option}</option>)}</select></Field>
                 </div>
                 <div className="mt-4"><div className="flex justify-between"><label htmlFor="message" className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">Message *</label><span className="font-mono text-xs text-[var(--text-muted)]">{message.length}/500</span></div><textarea id="message" name="message" rows={5} value={message} onChange={(event) => setMessage(event.target.value)} className="field mt-1.5 resize-none" />{errors.message ? <p className="mt-1.5 text-xs font-medium text-red-600">{errors.message}</p> : null}</div>
-                {status === "error" ? <div role="alert" className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"><p>{errorText}</p><a href={mailtoHref()} className="mt-2 inline-flex items-center gap-1.5 font-semibold underline"><Mail className="h-3.5 w-3.5" /> Email me directly</a></div> : null}
-                <button type="submit" disabled={status === "submitting"} className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--text)] px-5 py-3 text-sm font-semibold text-[var(--bg)] disabled:opacity-60 sm:w-auto">{status === "submitting" ? <><Loader2 className="h-4 w-4 animate-spin" /> Sending...</> : "Send inquiry"}</button>
+                <button type="submit" className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--text)] px-5 py-3 text-sm font-semibold text-[var(--bg)] active:scale-[0.98] sm:w-auto">
+                  <Mail className="h-4 w-4" /> Send inquiry
+                </button>
               </form>
             )}
           </motion.div>
