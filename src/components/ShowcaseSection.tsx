@@ -112,6 +112,7 @@ export function ShowcaseSection() {
                     {item.videoUrl ? (
                       <video
                         src={item.videoUrl}
+                        autoPlay
                         muted
                         loop
                         playsInline
