@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" fill="none">
+  <rect width="360" height="640" fill="#13161D"/>
+  <rect x="20" y="24" width="320" height="592" rx="24" fill="#1B202A" stroke="#2D3545" stroke-width="1.5"/>
+  <rect x="40" y="44" width="88" height="4" rx="2" fill="#FFFFFF"/>
+  <rect x="136" y="44" width="88" height="4" rx="2" fill="#475569"/>
+  <rect x="232" y="44" width="88" height="4" rx="2" fill="#475569"/>
+  <rect x="40" y="74" width="110" height="24" rx="12" fill="#FF4D2D" fill-opacity="0.22"/>
+  <text x="95" y="90" text-anchor="middle" fill="#FF7A61" font-family="system-ui, sans-serif" font-size="11" font-weight="700">9:16 STORY</text>
+  <text x="40" y="156" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Quick Poll:</text>
+  <text x="40" y="188" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="16">What slows down your</text>
+  <text x="40" y="210" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="16">campaign launches?</text>
+  <rect x="40" y="248" width="280" height="58" rx="14" fill="#FFFFFF"/>
+  <text x="64" y="282" fill="#111113" font-family="system-ui, sans-serif" font-size="14" font-weight="700">A. Creative turnaround</text>
+  <rect x="40" y="320" width="280" height="58" rx="14" fill="#272F3D" stroke="#475569"/>
+  <text x="64" y="354" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="14" font-weight="700">B. Landing page edits</text>
+  <rect x="40" y="418" width="280" height="106" rx="14" fill="#11151C" stroke="#334155" stroke-dasharray="6 4"/>
+  <text x="180" y="476" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="11">[PLACEHOLDER STORY FRAME]</text>
+  <rect x="90" y="556" width="180" height="36" rx="18" fill="#FF4D2D"/>
+  <text x="180" y="578" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="700">REPLY WITH "GROWTH"</text>
+</svg>

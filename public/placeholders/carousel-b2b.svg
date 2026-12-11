@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" fill="none">
+  <rect width="400" height="500" fill="#F6F5F1"/>
+  <rect x="20" y="20" width="360" height="460" rx="20" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1.5"/>
+  <rect x="44" y="48" width="132" height="24" rx="12" fill="#FF4D2D" fill-opacity="0.12"/>
+  <text x="110" y="64" text-anchor="middle" fill="#D13218" font-family="system-ui, sans-serif" font-size="11" font-weight="700">4:5 CAROUSEL SLIDE 1/7</text>
+  <text x="44" y="122" fill="#111113" font-family="system-ui, sans-serif" font-size="26" font-weight="800">5 Cloud Myths</text>
+  <text x="44" y="156" fill="#111113" font-family="system-ui, sans-serif" font-size="26" font-weight="800">Costing B2B Teams</text>
+  <rect x="44" y="188" width="312" height="150" rx="14" fill="#F4F4F5" stroke="#D4D4D8" stroke-dasharray="6 4"/>
+  <rect x="64" y="214" width="140" height="12" rx="6" fill="#D4D4D8"/>
+  <rect x="64" y="238" width="240" height="12" rx="6" fill="#E4E4E7"/>
+  <rect x="64" y="262" width="190" height="12" rx="6" fill="#E4E4E7"/>
+  <text x="200" y="314" text-anchor="middle" fill="#71717A" font-family="monospace" font-size="11">[PLACEHOLDER CAROUSEL ART]</text>
+  <circle cx="176" cy="378" r="5" fill="#D13218"/>
+  <circle cx="194" cy="378" r="4" fill="#D4D4D8"/>
+  <circle cx="210" cy="378" r="4" fill="#D4D4D8"/>
+  <circle cx="226" cy="378" r="4" fill="#D4D4D8"/>
+  <rect x="44" y="410" width="312" height="42" rx="10" fill="#111113"/>
+  <text x="200" y="435" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="600">SWIPE FOR FULL BREAKDOWN →</text>
+</svg>

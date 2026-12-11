@@ -1,0 +1,32 @@
+{
+  "name": "keyuri-gadhvi-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal portfolio for Keyuri Gadhvi — Digital Marketing Executive, Social Media Manager & Front-End Developer.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1",
+    "framer-motion": "^15.0.2",
+    "lucide-react": "^1.90.0",
+    "next": "^16.5.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "resend": "^6.43.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "^16.5.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.7.0"
+  }
+}
